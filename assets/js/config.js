@@ -4,7 +4,18 @@
  */
 window.SITE_CONFIG = {
   // Business WhatsApp number in international format, digits only (country code + number).
+  // Shown on the contact card, footer, and policy pages.
   whatsappNumber: '917082506088',
+
+  // Order buttons rotate through these staff numbers. One number is active at a time.
+  whatsappOrderNumbers: [
+    '919817332354',
+    '917206469733',
+    '918683000878',
+    '918683000374',
+    '917404009733',
+  ],
+  whatsappRotateMinutes: 5,
 
   contactEmail: 'supremenutrition17@gmail.com',
 

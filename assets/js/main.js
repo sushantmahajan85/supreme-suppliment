@@ -275,8 +275,17 @@
   renderTotals();
 
   /* ------------------------------ WhatsApp click-to-chat ------------------------------ */
+  function activeOrderNumber() {
+    var list = (CFG.whatsappOrderNumbers || []).map(function (n) {
+      return String(n || '').replace(/\D/g, '');
+    }).filter(function (n) { return n.length >= 8 && n.length <= 15; });
+    if (!list.length) return String(CFG.whatsappNumber || '').replace(/\D/g, '');
+    var minutes = Number(CFG.whatsappRotateMinutes) || 5;
+    var slot = Math.floor(Date.now() / (minutes * 60 * 1000));
+    return list[((slot % list.length) + list.length) % list.length];
+  }
   function waUrl() {
-    var number = String(CFG.whatsappNumber || '').replace(/\D/g, '');
+    var number = activeOrderNumber();
     if (number.length < 8 || number.length > 15) return null;
     var msg = 'Hello! I am interested in ordering ' + CFG.productName + '. Quantity: ' + qty +
       '. Selected option: ' + CFG.productOption +
