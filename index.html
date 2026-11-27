@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,600..900;1,62..125,600..900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/product/cutcore-front.webp" type="image/webp">
   <link rel="preload" as="image" href="assets/img/product/appetite-front.webp?v=2" type="image/webp">
-  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=9">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -859,6 +859,81 @@
       </div>
     </section>
 
+    <!-- ============================ REVIEWS ============================ -->
+    <section id="reviews" class="section overflow-hidden bg-white" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="reveal flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Reviews</p>
+            <h2 id="reviews-title" class="display h2">What people<br><span class="text-brand">are saying.</span></h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" class="rev-nav" data-rev-prev aria-label="Previous reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button type="button" class="rev-nav" data-rev-next aria-label="Next reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <div class="reveal mt-10" data-reviews style="--d:80ms">
+          <div class="rev-view" data-rev-view tabindex="0" role="region" aria-roledescription="carousel" aria-label="Customer reviews">
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="1 of 10, Rahul Sharma">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“Really liked the packaging and overall product quality. The three products are easy to include in my daily routine. Good experience so far!”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">RS</span><span class="font-semibold text-fg">Rahul Sharma</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="2 of 10, Priya Verma">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“I was looking for a convenient supplement kit instead of buying different products separately. Supreme Nutrition made it simple. Loved the presentation!”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">PV</span><span class="font-semibold text-fg">Priya Verma</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="3 of 10, Arjun Mehta">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“The kit looks premium. I appreciate having Cut Core, Appetite Control and L-Carnitine together. Instructions are easy to understand.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">AM</span><span class="font-semibold text-fg">Arjun Mehta</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="4 of 10, Neha Gupta">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“My busy schedule makes it difficult to manage different supplements. I liked the convenience of this combination and the professional packaging.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">NG</span><span class="font-semibold text-fg">Neha Gupta</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="5 of 10, Karan Malhotra">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“Ordered after checking the product details. Delivery experience was good and the packaging was impressive. Overall, a nice first experience with the brand.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">KM</span><span class="font-semibold text-fg">Karan Malhotra</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="6 of 10, Simran Kaur">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“What I liked most is that the kit is designed for a simple routine. The team was helpful in explaining the products before ordering.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">SK</span><span class="font-semibold text-fg">Simran Kaur</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="7 of 10, Aman Saini">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“I usually research everything before purchasing supplements. The ingredient information and product combination caught my attention. Good presentation.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">AS</span><span class="font-semibold text-fg">Aman Saini</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="8 of 10, Pooja Sharma">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“The box looks beautiful and everything was properly packed. I also liked that the brand provided guidance on how to use the products.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">PS</span><span class="font-semibold text-fg">Pooja Sharma</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="9 of 10, Vikram Yadav">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“Simple ordering process, attractive packaging and a well-organised kit. I would like to explore more products from Supreme Nutrition.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">VY</span><span class="font-semibold text-fg">Vikram Yadav</span></figcaption>
+            </figure>
+            <figure class="rev-card card flex flex-col p-6 sm:p-7" role="group" aria-roledescription="slide" aria-label="10 of 10, Riya Kapoor">
+              <p class="rev-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="mt-4 flex-1 text-base leading-relaxed text-fg">“I liked the overall concept of bringing three products into one kit. The brand presentation feels professional and the customer support was helpful.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">RK</span><span class="font-semibold text-fg">Riya Kapoor</span></figcaption>
+            </figure>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-sm font-semibold tabular-nums text-fg2" data-rev-count aria-live="polite">1 / 10</p>
+            <div class="rev-dots" data-rev-dots role="tablist" aria-label="Choose a review"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================ CONTACT ============================ -->
     <section id="contact" class="section bg-white" aria-labelledby="contact-title">
       <div class="wrap grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr] [&>*]:min-w-0">
@@ -968,6 +1043,6 @@
 
   <script src="assets/js/config.js?v=9"></script>
   <script src="assets/js/buy.js?v=1" defer></script>
-  <script src="assets/js/main.js?v=8" defer></script>
+  <script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>

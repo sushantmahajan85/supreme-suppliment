@@ -369,6 +369,33 @@ html:not(.js) .swoosh path { stroke-dashoffset: 0; }
 .sw-thumb:focus-visible { outline: 2px solid #f20d18; outline-offset: -2px; }
 
 /* ================================================================== */
+/* Review slider                                                        */
+/* ================================================================== */
+.rev-view {
+  display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+.rev-view::-webkit-scrollbar { display: none; }
+.rev-card { flex: 0 0 100%; scroll-snap-align: start; }
+@media (min-width: 768px) { .rev-card { flex-basis: calc((100% - 1rem) / 2); } }
+@media (min-width: 1024px) { .rev-card { flex-basis: calc((100% - 2rem) / 3); } }
+.rev-nav {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+}
+.rev-nav:hover { background: #f20d18; border-color: #f20d18; color: #fff; }
+.rev-nav:active { transform: scale(0.94); }
+.rev-stars { color: #f20d18; letter-spacing: 0.14em; font-size: 0.95rem; line-height: 1; }
+.rev-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.rev-dot {
+  width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: rgba(22, 23, 26, 0.18);
+  transition: width 0.3s var(--ease), background-color 0.3s ease;
+}
+.rev-dot.is-on { width: 1.35rem; background: #f20d18; }
+
+/* ================================================================== */
 /* Routine timeline (light)                                             */
 /* ================================================================== */
 .rail { position: absolute; left: 1.45rem; top: 0; bottom: 0; width: 2px; background: rgba(22, 23, 26, 0.1); }

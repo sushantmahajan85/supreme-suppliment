@@ -188,6 +188,99 @@
     galSchedule();
   }
 
+  /* ------------------------------ Review slider ------------------------------ */
+  var revRoot = $('[data-reviews]');
+  if (revRoot) {
+    var revView = $('[data-rev-view]', revRoot);
+    var revCards = $$('.rev-card', revRoot);
+    var revCount = $('[data-rev-count]', revRoot);
+    var revDots = $('[data-rev-dots]', revRoot);
+    var revN = revCards.length;
+    var revTimer = 0;
+    var revHold = {};
+    var REV_MS = 5500;
+
+    revCards.forEach(function (_, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rev-dot' + (i === 0 ? ' is-on' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Show review ' + (i + 1) + ' of ' + revN);
+      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () { revGo(i); });
+      revDots.appendChild(b);
+    });
+    var revDotBtns = $$('.rev-dot', revDots);
+
+    function revGap() {
+      var g = parseFloat(getComputedStyle(revView).columnGap || getComputedStyle(revView).gap);
+      return isNaN(g) ? 16 : g;
+    }
+    function revStep() {
+      return revCards[0].getBoundingClientRect().width + revGap();
+    }
+    function revPerView() {
+      if (window.matchMedia('(min-width: 1024px)').matches) return 3;
+      if (window.matchMedia('(min-width: 768px)').matches) return 2;
+      return 1;
+    }
+    function revMax() { return Math.max(0, revN - revPerView()); }
+    function revIndex() {
+      var step = revStep();
+      if (step <= 0) return 0;
+      return Math.max(0, Math.min(revMax(), Math.round(revView.scrollLeft / step)));
+    }
+    function revUi() {
+      var i = revIndex();
+      var shown = Math.min(revN, i + revPerView());
+      revCount.textContent = (i + 1 === shown ? String(shown) : (i + 1) + '–' + shown) + ' / ' + revN;
+      revDotBtns.forEach(function (b, n) {
+        var on = n >= i && n < shown;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', String(n === i));
+      });
+    }
+    function revHeld() { return reduceMotion || Object.keys(revHold).some(function (k) { return revHold[k]; }); }
+    function revSchedule() {
+      clearTimeout(revTimer);
+      if (revHeld()) return;
+      revTimer = setTimeout(function () { revGo(revIndex() + 1, true); }, REV_MS);
+    }
+    function revSetHold(key, on) {
+      if (revHold[key] === on) return;
+      revHold[key] = on;
+      if (on) clearTimeout(revTimer);
+      else revSchedule();
+    }
+    function revGo(i, fromAuto) {
+      var max = revMax();
+      i = ((i % (max + 1)) + (max + 1)) % (max + 1);
+      revView.scrollTo({ left: i * revStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (!fromAuto) revSchedule();
+      else revTimer = setTimeout(function () { revGo(revIndex() + 1, true); }, REV_MS);
+    }
+
+    $('[data-rev-prev]').addEventListener('click', function () { revGo(revIndex() - 1); });
+    $('[data-rev-next]').addEventListener('click', function () { revGo(revIndex() + 1); });
+    revView.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); revGo(revIndex() - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); revGo(revIndex() + 1); }
+    });
+    revRoot.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') revSetHold('hover', true); });
+    revRoot.addEventListener('pointerleave', function () { revSetHold('hover', false); });
+    revRoot.addEventListener('focusin', function () { revSetHold('focus', true); });
+    revRoot.addEventListener('focusout', function () { revSetHold('focus', false); });
+    document.addEventListener('visibilitychange', function () { revSetHold('hidden', document.hidden); });
+    revView.addEventListener('scroll', function () { revUi(); }, { passive: true });
+    if ('onscrollend' in window) revView.addEventListener('scrollend', function () { if (!revHeld()) revSchedule(); });
+    window.addEventListener('resize', function () { revUi(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { revSetHold('away', !en[0].isIntersecting); }, { threshold: 0.3 }).observe(revRoot);
+    }
+    revUi();
+    revSchedule();
+  }
+
   /* ------------------------------ Product card switchers (front / back / facts) ------------------------------ */
   $$('[data-switcher]').forEach(function (sw) {
     var main = $('.sw-main', sw);
