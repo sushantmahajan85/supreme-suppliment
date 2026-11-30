@@ -20,24 +20,68 @@ window.SITE_CONFIG = {
   contactEmail: 'supremenutrition17@gmail.com',
 
   productName: 'Fat loss kit — 30-day program',
-  productOption: 'Standard kit — CutCore, Appetite Control, L-Carnitine 3000 (orange & strawberry)',
+  productOption: 'CutCore, Appetite Control, and L-Carnitine 3000 (orange & strawberry)',
 
-  // Display values (the real amount is set on the Razorpay link/page or by the backend).
-  unitPrice: 3499,
-  mrp: 3999,
+  // Default display values. The live choice is `products` below; main.js overwrites these on select.
+  unitPrice: 3500,
+  mrp: 4000,
   maxQty: 10,
 
   /*
-   * PAYMENTS — static mode (no server needed, works on GitHub Pages)
-   * Create Payment Links / a Payment Page in Razorpay Dashboard (Payments -> Payment Links),
-   * set the amount there, tick "collect customer details & address", then paste the URL(s) here.
-   *   - Per quantity:  { 1: 'https://rzp.io/l/aaa', 2: 'https://rzp.io/l/bbb' }  (amount = qty × ₹3,499)
-   *   - Or one Payment Page that has its own quantity selector: 'https://pages.razorpay.com/xxxx'
-   * The amount is fixed on Razorpay's side, so it cannot be tampered with from the browser.
+   * One Razorpay Payment Page per product. The page collects name, email, phone and the
+   * delivery address (all required) and has its own quantity selector. The unit price is
+   * fixed on Razorpay, so it must match `price` here. Leave payUrl empty until a page exists.
    */
+  products: [
+    {
+      id: 'kit',
+      name: 'Fat loss kit — 30-day program',
+      option: 'CutCore, Appetite Control, and L-Carnitine 3000 (orange & strawberry)',
+      price: 3500,
+      mrp: 4000,
+      image: 'assets/img/new-product-img/5.jpeg',
+      payUrl: 'https://rzp.io/rzp/lanSCk5'
+    },
+    {
+      id: 'combo',
+      name: 'CutCore + Appetite Control',
+      option: 'Combo — CutCore metabolic capsules and Appetite Control satiety capsules',
+      price: 2800,
+      mrp: 0,
+      image: 'assets/img/new-product-img/4.jpeg',
+      payUrl: 'https://rzp.io/rzp/ASoJrTt9'
+    },
+    {
+      id: 'cutcore',
+      name: 'CutCore',
+      option: 'CutCore metabolic capsules — 30 veg capsules',
+      price: 1500,
+      mrp: 0,
+      image: 'assets/img/new-product-img/3.jpeg',
+      payUrl: 'https://rzp.io/rzp/C5iRFOg'
+    },
+    {
+      id: 'appetite',
+      name: 'Appetite Control',
+      option: 'Appetite Control satiety capsules — 30 veg capsules',
+      price: 1300,
+      mrp: 0,
+      image: 'assets/img/new-product-img/2.jpeg',
+      payUrl: 'https://rzp.io/rzp/E8XRf4MU'
+    },
+    {
+      id: 'carnitine',
+      name: 'L-Carnitine 3000',
+      option: 'L-Carnitine 3000 effervescent tablets — orange and strawberry, 15 + 15',
+      price: 1200,
+      mrp: 0,
+      image: 'assets/img/new-product-img/1.jpeg',
+      payUrl: 'https://rzp.io/rzp/9SKMmLc'
+    }
+  ],
+
   razorpayPaymentLinks: {},
-  // Razorpay Webstore (Payment Page) — public URL, not a secret.
-  razorpayPaymentPage: 'https://rzp.io/rzp/lanSCk5',
+  razorpayPaymentPage: '',
 
   /*
    * PAYMENTS — API mode (optional). Only if you host optional-backend/ somewhere (Render, Railway, ...).

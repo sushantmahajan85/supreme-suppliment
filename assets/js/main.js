@@ -340,17 +340,147 @@
     new IntersectionObserver(function (en) { state.order = en[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(orderSec);
   }
 
-  /* ------------------------------ Quantity + totals ------------------------------ */
+  /* ------------------------------ Product choice + totals ------------------------------ */
+  var products = (CFG.products && CFG.products.length) ? CFG.products : [{
+    id: 'kit',
+    name: CFG.productName,
+    option: CFG.productOption,
+    price: CFG.unitPrice,
+    mrp: CFG.mrp,
+    image: 'assets/img/new-product-img/5.jpeg',
+    payUrl: CFG.razorpayPaymentPage || ''
+  }];
+  var current = products[0];
   var qty = 1;
   var maxQty = CFG.maxQty || 10;
   var qtyOut = $('#qty-out');
   var payLabel = $('[data-pay-label]');
+
+  function paintOffers() {
+    var grid = $('[data-offer-grid]');
+    var picker = $('[data-offer-picker]');
+    products.forEach(function (p) {
+      var on = p.id === current.id;
+      var save = p.mrp > p.price ? p.mrp - p.price : 0;
+      if (grid) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'offer-card' + (on ? ' is-on' : '');
+        card.setAttribute('data-offer', p.id);
+        card.setAttribute('aria-pressed', String(on));
+        var img = document.createElement('img');
+        img.src = p.image;
+        img.alt = p.name + ', ' + money(p.price);
+        img.width = 1080;
+        img.height = 1080;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        var cap = document.createElement('span');
+        cap.className = 'flex items-end justify-between gap-3 p-4';
+        var name = document.createElement('span');
+        name.className = 'text-sm font-semibold leading-snug';
+        name.textContent = p.name;
+        var priceCol = document.createElement('span');
+        priceCol.className = 'shrink-0 text-right';
+        var price = document.createElement('span');
+        price.className = 'display block text-2xl';
+        price.textContent = money(p.price);
+        priceCol.appendChild(price);
+        if (save) {
+          var was = document.createElement('span');
+          was.className = 'block text-xs text-white/50 line-through';
+          was.textContent = money(p.mrp);
+          priceCol.appendChild(was);
+        }
+        cap.appendChild(name);
+        cap.appendChild(priceCol);
+        card.appendChild(img);
+        card.appendChild(cap);
+        card.addEventListener('click', function () {
+          selectProduct(p.id);
+          var order = $('#order');
+          if (order) order.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        });
+        grid.appendChild(card);
+      }
+      if (picker) {
+        var row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'offer-pick' + (on ? ' is-on' : '');
+        row.setAttribute('role', 'radio');
+        row.setAttribute('aria-checked', String(on));
+        row.setAttribute('data-offer', p.id);
+        var label = document.createElement('span');
+        label.className = 'flex min-w-0 items-center gap-2';
+        var title = document.createElement('span');
+        title.className = 'truncate text-sm font-semibold';
+        title.textContent = p.name.replace(' — 30-day program', '');
+        label.appendChild(title);
+        if (save) {
+          var sub = document.createElement('span');
+          sub.className = 'shrink-0 text-xs font-semibold text-brand';
+          sub.textContent = 'Save ' + money(save);
+          label.appendChild(sub);
+        }
+        var amt = document.createElement('span');
+        amt.className = 'display shrink-0 text-xl';
+        amt.textContent = money(p.price);
+        row.appendChild(label);
+        row.appendChild(amt);
+        row.addEventListener('click', function () { selectProduct(p.id); });
+        picker.appendChild(row);
+      }
+    });
+  }
+  function markOffers() {
+    $$('[data-offer]').forEach(function (el) {
+      var on = el.getAttribute('data-offer') === current.id;
+      el.classList.toggle('is-on', on);
+      if (el.getAttribute('role') === 'radio') el.setAttribute('aria-checked', String(on));
+      else el.setAttribute('aria-pressed', String(on));
+    });
+  }
+  function selectProduct(id) {
+    current = products.filter(function (p) { return p.id === id; })[0] || products[0];
+    CFG.unitPrice = current.price;
+    CFG.mrp = current.mrp || 0;
+    CFG.productName = current.name;
+    CFG.productOption = current.option;
+    markOffers();
+    renderTotals();
+  }
   function renderTotals() {
-    var total = qty * CFG.unitPrice;
-    qtyOut.textContent = qty;
-    $('[data-sum-qty]').textContent = qty;
+    var total = qty * current.price;
+    var save = current.mrp > current.price;
+    if (qtyOut) qtyOut.textContent = qty;
+    var sumQty = $('[data-sum-qty]');
+    if (sumQty) sumQty.textContent = qty;
     $('[data-total]').textContent = money(total);
-    $('[data-card-total]').textContent = money(total);
+    var cardTotal = $('[data-card-total]');
+    if (cardTotal) cardTotal.textContent = money(total);
+    var unitPrice = $('[data-unit-price]');
+    if (unitPrice) unitPrice.textContent = money(current.price);
+    $('[data-sum-name]').textContent = current.name;
+    $('[data-sum-option]').textContent = current.option;
+    var shot = $('[data-sum-img]');
+    if (shot && shot.getAttribute('src') !== current.image) {
+      shot.src = current.image;
+      shot.alt = current.name;
+    }
+    var mrpRow = $('[data-mrp-row]');
+    if (mrpRow) mrpRow.hidden = !save;
+    if (save) $('[data-mrp]').textContent = money(current.mrp);
+    var mrpLine = $('[data-mrp-line]');
+    if (mrpLine) mrpLine.innerHTML = (save ? '<span class="line-through">MRP ' + money(current.mrp) + '</span> · ' : '') + 'taxes included · free shipping';
+    var stickyPrice = $('[data-sticky-price]');
+    var stickyMrp = $('[data-sticky-mrp]');
+    var stickyName = $('[data-sticky-name]');
+    if (stickyPrice) stickyPrice.textContent = money(current.price);
+    if (stickyMrp) {
+      stickyMrp.textContent = save ? money(current.mrp) : '';
+      stickyMrp.classList.toggle('hidden', !save);
+    }
+    if (stickyName) stickyName.textContent = current.name + ' · Free shipping';
     payLabel.textContent = 'Buy Now';
     $$('[data-cart-count]').forEach(function (b) {
       if (b.textContent !== String(qty)) {
@@ -365,6 +495,7 @@
       renderTotals();
     });
   });
+  paintOffers();
   renderTotals();
 
   /* ------------------------------ WhatsApp click-to-chat ------------------------------ */
@@ -380,10 +511,10 @@
   function waUrl() {
     var number = activeOrderNumber();
     if (number.length < 8 || number.length > 15) return null;
-    var msg = 'Hello! I am interested in ordering ' + CFG.productName + '. Quantity: ' + qty +
-      '. Selected option: ' + CFG.productOption +
-      '. Displayed price: ' + money(CFG.unitPrice) + ' per kit (' + money(qty * CFG.unitPrice) + ' for ' + qty + '). ' +
-      'Please confirm availability, delivery charges, and the final order total.';
+    var msg = 'Hello! I am interested in ordering ' + current.name + '. Quantity: ' + qty +
+      '. ' + current.option +
+      '. Price: ' + money(current.price) + ' each (' + money(qty * current.price) + ' for ' + qty + '). ' +
+      'Please confirm availability and the final order total.';
     return 'https://wa.me/' + number + '?text=' + encodeURIComponent(msg);
   }
   $$('[data-wa]').forEach(function (b) {
@@ -407,18 +538,10 @@
   var MODE = API ? 'api' : 'static';
   form.setAttribute('data-mode', MODE);
 
-  // Static mode: payment happens on a Razorpay-hosted link/page (amount fixed by Razorpay).
-  var LINKS = CFG.razorpayPaymentLinks || {};
-  var PAGE = CFG.razorpayPaymentPage || '';
-  if (MODE === 'static') {
-    if (PAGE) { $('[data-qty-wrap]').hidden = true; }            // quantity is chosen on Razorpay's page
-    else {
-      var keys = Object.keys(LINKS).map(Number).filter(function (n) { return n > 0 && LINKS[n]; });
-      if (keys.length) { maxQty = Math.max.apply(null, keys); renderTotals(); }
-    }
-  }
+  // Static mode: each product has its own Razorpay Payment Page. The unit price is fixed on
+  // Razorpay; the page collects the delivery address and has its own quantity selector.
   function staticPayUrl() {
-    var u = PAGE || LINKS[qty] || '';
+    var u = (current && current.payUrl) || '';
     return /^https:\/\/[^\s]+$/.test(u) ? u : '';
   }
 
@@ -517,10 +640,12 @@
     if (MODE === 'static') {
       var url = staticPayUrl();
       if (!url) {
-        showStatus('info', 'Online payment is not switched on yet — the Razorpay payment link has not been added. Please order on WhatsApp or email ' + (CFG.contactEmail || 'us') + '.');
+        showStatus('info', 'Online payment for ' + current.name + ' (' + money(current.price) + ') is not switched on yet. The Razorpay link for this pack still has to be added. Please order on WhatsApp or email ' + (CFG.contactEmail || 'us') + '.');
         return;
       }
-      showStatus('info', 'Opening Razorpay’s secure payment page… Your order is confirmed only by Razorpay’s payment confirmation, not by this page.');
+      showStatus('info', 'Opening Razorpay secure checkout' +
+        (qty > 1 ? ' — set the quantity to ' + qty + ' there (total ' + money(qty * current.price) + ')' : '') +
+        '. Enter your name, email, phone and delivery address, then pay. Your order is confirmed by Razorpay’s receipt.');
       // window.open() with the 'noopener' feature always returns null, so open plainly and detach the opener.
       var win = window.open(url, '_blank');
       if (win) win.opener = null;
