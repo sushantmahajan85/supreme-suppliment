@@ -482,12 +482,6 @@
     }
     if (stickyName) stickyName.textContent = current.name + ' · Free shipping';
     payLabel.textContent = 'Buy Now';
-    $$('[data-cart-count]').forEach(function (b) {
-      if (b.textContent !== String(qty)) {
-        b.textContent = qty;
-        b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
-      }
-    });
   }
   $$('[data-qty]').forEach(function (b) {
     b.addEventListener('click', function () {
