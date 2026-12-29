@@ -83,22 +83,18 @@ window.SITE_CONFIG = {
   razorpayPaymentLinks: {},
   razorpayPaymentPage: '',
 
-  // Time-limited New Year prices. products[] above stays the normal catalog.
-  // While this is active, the block at the bottom of this file applies the offer
-  // prices and sends every online payment to payUrl. After endsAt the site uses
-  // the normal prices and links again, with no code change.
+  // Time-limited New Year price for the products listed in prices. products[] above
+  // stays the normal catalog. While this is active, only those products get the offer
+  // price and payUrl. After endsAt the site uses the normal prices and links again.
   newYearOffer: {
     enabled: true,
     endsAt: '2027-01-02T23:59:00+06:00',
     label: 'New Year Special Offer',
     payUrl: 'https://rzp.io/rzp/D7rFDEH',
     prices: {
-      kit:       { price: 2999, mrp: 4000 },
-      cutcore:   { price: 1300, mrp: 1500 },
-      appetite:  { price: 1149, mrp: 1300 },
-      carnitine: { price: 1050, mrp: 1200 }
+      kit: { price: 2999, mrp: 4000 }
     },
-    hideProducts: ['combo']
+    hideProducts: []
   },
 
   /*

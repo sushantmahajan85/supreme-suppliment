@@ -367,9 +367,6 @@
   function kitProduct() {
     return products.filter(function (p) { return p.id === 'kit'; })[0] || products[0];
   }
-  function razorpayOfferNote() {
-    return 'On the Razorpay page, set ' + current.name + ' to quantity ' + qty + '. Total: ' + money(qty * current.price) + '.';
-  }
   function applyOfferChrome() {
     if (!offerOn) return;
     var kit = kitProduct();
@@ -396,12 +393,8 @@
     if (shopOffer) shopOffer.textContent = 'New Year offer · inclusive of all taxes · free shipping';
     var menuPrice = $('[data-menu-price]');
     if (menuPrice) menuPrice.textContent = 'Buy Now — ' + priceText;
-    var offersTitle = $('[data-offers-title]');
-    if (offersTitle) offersTitle.innerHTML = 'Singles or the kit<span class="text-brand">.</span>';
     var shot = $('[data-sum-img]');
     if (shot) shot.alt = kit.name + ', ' + priceText;
-    var help = $('[data-pay-help]');
-    if (help) help.textContent = razorpayOfferNote();
     var ld = $('script[type="application/ld+json"]');
     if (ld) {
       try {
@@ -420,8 +413,6 @@
       if (until) until.textContent = 'Valid till ' + offerEndsLabel(offer.endsAt);
       banner.hidden = false;
     }
-    var poster = $('[data-ny-poster]');
-    if (poster) poster.hidden = false;
   }
   var getOffer = $('[data-ny-get]');
   if (getOffer) {
@@ -565,10 +556,6 @@
     }
     if (stickyName) stickyName.textContent = current.name + ' · Free shipping';
     payLabel.textContent = 'Buy Now';
-    if (offerOn) {
-      var help = $('[data-pay-help]');
-      if (help) help.textContent = razorpayOfferNote();
-    }
   }
   $$('[data-qty]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -725,11 +712,9 @@
         showStatus('info', 'Online payment for ' + current.name + ' (' + money(current.price) + ') is not switched on yet. The Razorpay link for this pack still has to be added. Please order on WhatsApp or email ' + (CFG.contactEmail || 'us') + '.');
         return;
       }
-      showStatus('info', offerOn
-        ? razorpayOfferNote()
-        : 'Opening Razorpay secure checkout' +
-          (qty > 1 ? ' — set the quantity to ' + qty + ' there (total ' + money(qty * current.price) + ')' : '') +
-          '. Enter your name, email, phone and delivery address, then pay. Your order is confirmed by Razorpay’s receipt.');
+      showStatus('info', 'Opening Razorpay secure checkout' +
+        (qty > 1 ? ' — set the quantity to ' + qty + ' there (total ' + money(qty * current.price) + ')' : '') +
+        '. Enter your name, email, phone and delivery address, then pay. Your order is confirmed by Razorpay’s receipt.');
       // window.open() with the 'noopener' feature always returns null, so open plainly and detach the opener.
       var win = window.open(url, '_blank');
       if (win) win.opener = null;
