@@ -355,6 +355,78 @@
   var maxQty = CFG.maxQty || 10;
   var qtyOut = $('#qty-out');
   var payLabel = $('[data-pay-label]');
+  var offerOn = CFG.newYearOfferActive === true;
+  var offer = CFG.newYearOffer || {};
+
+  function offerEndsLabel(iso) {
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return Number(m[3]) + ' ' + months[Number(m[2]) - 1] + ' ' + m[1];
+  }
+  function kitProduct() {
+    return products.filter(function (p) { return p.id === 'kit'; })[0] || products[0];
+  }
+  function razorpayOfferNote() {
+    return 'On the Razorpay page, set ' + current.name + ' to quantity ' + qty + '. Total: ' + money(qty * current.price) + '.';
+  }
+  function applyOfferChrome() {
+    if (!offerOn) return;
+    var kit = kitProduct();
+    var save = kit.mrp > kit.price ? kit.mrp - kit.price : 0;
+    var priceText = money(kit.price);
+    var mrpText = money(kit.mrp);
+    var saveText = 'Save ' + money(save);
+    $$('[data-offer-ticker]').forEach(function (el) {
+      el.textContent = 'New Year offer — Fat Loss Kit ' + priceText + ', save ' + money(save);
+    });
+    var heroPrice = $('[data-hero-price]');
+    var heroMrp = $('[data-hero-mrp]');
+    var heroSave = $('[data-hero-save]');
+    if (heroPrice) { heroPrice.textContent = priceText; heroPrice.setAttribute('aria-label', 'Price ' + kit.price.toLocaleString('en-IN') + ' rupees'); }
+    if (heroMrp) { heroMrp.textContent = mrpText; heroMrp.setAttribute('aria-label', 'MRP ' + kit.mrp.toLocaleString('en-IN') + ' rupees'); }
+    if (heroSave) heroSave.textContent = saveText;
+    var shopPrice = $('[data-shop-price]');
+    var shopMrp = $('[data-shop-mrp]');
+    var shopSave = $('[data-shop-save]');
+    var shopOffer = $('[data-shop-offer]');
+    if (shopPrice) shopPrice.textContent = priceText;
+    if (shopMrp) shopMrp.textContent = mrpText;
+    if (shopSave) shopSave.textContent = saveText;
+    if (shopOffer) shopOffer.textContent = 'New Year offer · inclusive of all taxes · free shipping';
+    var menuPrice = $('[data-menu-price]');
+    if (menuPrice) menuPrice.textContent = 'Buy Now — ' + priceText;
+    var offersTitle = $('[data-offers-title]');
+    if (offersTitle) offersTitle.innerHTML = 'Singles or the kit<span class="text-brand">.</span>';
+    var shot = $('[data-sum-img]');
+    if (shot) shot.alt = kit.name + ', ' + priceText;
+    var help = $('[data-pay-help]');
+    if (help) help.textContent = razorpayOfferNote();
+    var ld = $('script[type="application/ld+json"]');
+    if (ld) {
+      try {
+        var data = JSON.parse(ld.textContent);
+        if (data.offers) data.offers.price = String(kit.price);
+        ld.textContent = JSON.stringify(data);
+      } catch (e) { /* leave the static markup */ }
+    }
+    var banner = $('[data-ny-banner]');
+    if (banner) {
+      var label = $('[data-ny-label]', banner);
+      var bannerPrice = $('[data-ny-banner-price]', banner);
+      var until = $('[data-ny-until]', banner);
+      if (label) label.textContent = offer.label || 'New Year Special Offer';
+      if (bannerPrice) bannerPrice.textContent = 'Fat Loss Kit ' + priceText + ' (MRP ' + mrpText + ')';
+      if (until) until.textContent = 'Valid till ' + offerEndsLabel(offer.endsAt);
+      banner.hidden = false;
+    }
+    var poster = $('[data-ny-poster]');
+    if (poster) poster.hidden = false;
+  }
+  var getOffer = $('[data-ny-get]');
+  if (getOffer) {
+    getOffer.addEventListener('click', function () { selectProduct('kit'); });
+  }
 
   function paintOffers() {
     var grid = $('[data-offer-grid]');
@@ -426,7 +498,18 @@
         amt.className = 'display shrink-0 text-xl';
         amt.textContent = money(p.price);
         row.appendChild(label);
-        row.appendChild(amt);
+        if (offerOn && save) {
+          var priceCol = document.createElement('span');
+          priceCol.className = 'shrink-0 text-right leading-tight';
+          var was = document.createElement('span');
+          was.className = 'block text-xs font-normal text-smoke line-through';
+          was.textContent = money(p.mrp);
+          priceCol.appendChild(amt);
+          priceCol.appendChild(was);
+          row.appendChild(priceCol);
+        } else {
+          row.appendChild(amt);
+        }
         row.addEventListener('click', function () { selectProduct(p.id); });
         picker.appendChild(row);
       }
@@ -482,6 +565,10 @@
     }
     if (stickyName) stickyName.textContent = current.name + ' · Free shipping';
     payLabel.textContent = 'Buy Now';
+    if (offerOn) {
+      var help = $('[data-pay-help]');
+      if (help) help.textContent = razorpayOfferNote();
+    }
   }
   $$('[data-qty]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -489,6 +576,7 @@
       renderTotals();
     });
   });
+  applyOfferChrome();
   paintOffers();
   renderTotals();
 
@@ -637,9 +725,11 @@
         showStatus('info', 'Online payment for ' + current.name + ' (' + money(current.price) + ') is not switched on yet. The Razorpay link for this pack still has to be added. Please order on WhatsApp or email ' + (CFG.contactEmail || 'us') + '.');
         return;
       }
-      showStatus('info', 'Opening Razorpay secure checkout' +
-        (qty > 1 ? ' — set the quantity to ' + qty + ' there (total ' + money(qty * current.price) + ')' : '') +
-        '. Enter your name, email, phone and delivery address, then pay. Your order is confirmed by Razorpay’s receipt.');
+      showStatus('info', offerOn
+        ? razorpayOfferNote()
+        : 'Opening Razorpay secure checkout' +
+          (qty > 1 ? ' — set the quantity to ' + qty + ' there (total ' + money(qty * current.price) + ')' : '') +
+          '. Enter your name, email, phone and delivery address, then pay. Your order is confirmed by Razorpay’s receipt.');
       // window.open() with the 'noopener' feature always returns null, so open plainly and detach the opener.
       var win = window.open(url, '_blank');
       if (win) win.opener = null;

@@ -83,6 +83,24 @@ window.SITE_CONFIG = {
   razorpayPaymentLinks: {},
   razorpayPaymentPage: '',
 
+  // Time-limited New Year prices. products[] above stays the normal catalog.
+  // While this is active, the block at the bottom of this file applies the offer
+  // prices and sends every online payment to payUrl. After endsAt the site uses
+  // the normal prices and links again, with no code change.
+  newYearOffer: {
+    enabled: true,
+    endsAt: '2027-01-02T23:59:00+06:00',
+    label: 'New Year Special Offer',
+    payUrl: 'https://rzp.io/rzp/D7rFDEH',
+    prices: {
+      kit:       { price: 2999, mrp: 4000 },
+      cutcore:   { price: 1300, mrp: 1500 },
+      appetite:  { price: 1149, mrp: 1300 },
+      carnitine: { price: 1050, mrp: 1200 }
+    },
+    hideProducts: ['combo']
+  },
+
   /*
    * PAYMENTS — API mode (optional). Only if you host optional-backend/ somewhere (Render, Railway, ...).
    * GitHub Pages cannot run it. When set, the page shows the full delivery form and uses
@@ -90,3 +108,57 @@ window.SITE_CONFIG = {
    */
   apiBase: '',
 };
+
+/*
+ * Apply the New Year offer once, before buy.js and main.js read the config.
+ * Active only when enabled is true and the current time is before endsAt.
+ */
+(function () {
+  var cfg = window.SITE_CONFIG;
+  var offer = cfg && cfg.newYearOffer;
+  if (!offer || offer.enabled !== true) return;
+  var end = Date.parse(offer.endsAt);
+  if (!end) return;
+
+  var stamp = 'sn-ny-' + offer.endsAt;
+  function reloadOnce() {
+    try {
+      if (sessionStorage.getItem(stamp)) return;
+      sessionStorage.setItem(stamp, '1');
+    } catch (e) { /* private mode: still reload; after endsAt the offer stays off */ }
+    location.reload();
+  }
+  function watchEnd() {
+    var left = end - Date.now();
+    if (left <= 0) { reloadOnce(); return; }
+    setTimeout(watchEnd, Math.min(left, 2147483647));
+  }
+
+  if (Date.now() >= end) return;
+
+  var hide = offer.hideProducts || [];
+  var prices = offer.prices || {};
+  var payUrl = /^https:\/\/[^\s]+$/.test(offer.payUrl || '') ? offer.payUrl : '';
+  cfg.products = (cfg.products || []).filter(function (p) {
+    return hide.indexOf(p.id) === -1;
+  }).map(function (p) {
+    var next = prices[p.id];
+    if (!next) return p;
+    var copy = {};
+    for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) copy[k] = p[k];
+    copy.price = next.price;
+    copy.mrp = next.mrp;
+    if (payUrl) copy.payUrl = payUrl;
+    return copy;
+  });
+  for (var i = 0; i < cfg.products.length; i++) {
+    if (cfg.products[i].id === 'kit') {
+      cfg.unitPrice = cfg.products[i].price;
+      cfg.mrp = cfg.products[i].mrp;
+      break;
+    }
+  }
+  cfg.razorpayPaymentPage = '';
+  cfg.newYearOfferActive = true;
+  watchEnd();
+})();

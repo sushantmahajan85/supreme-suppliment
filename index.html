@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,600..900;1,62..125,600..900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/product/cutcore-front.webp" type="image/webp">
   <link rel="preload" as="image" href="assets/img/product/appetite-front.webp?v=2" type="image/webp">
-  <link rel="stylesheet" href="assets/css/styles.css?v=14">
+  <link rel="stylesheet" href="assets/css/styles.css?v=16">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -75,13 +75,13 @@
   <div class="topbar tone-dark relative overflow-hidden bg-char py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-white" aria-label="Store highlights">
     <div class="ticker flex items-center gap-10 whitespace-nowrap">
       <span class="flex items-center gap-2"><svg class="ico !h-4 !w-4 text-[#ff5a61]"><use href="#i-truck"/></svg>Free shipping across India</span><span class="text-brand" aria-hidden="true">✦</span>
-      <span>Launch offer — save ₹500</span><span class="text-brand" aria-hidden="true">✦</span>
+      <span data-offer-ticker>Launch offer — save ₹500</span><span class="text-brand" aria-hidden="true">✦</span>
       <span class="flex items-center gap-2"><svg class="ico !h-4 !w-4 text-[#ff5a61]"><use href="#i-shield"/></svg>FSSAI-registered facility</span><span class="text-brand" aria-hidden="true">✦</span>
       <span>No proprietary blends</span><span class="text-brand" aria-hidden="true">✦</span>
       <span class="flex items-center gap-2"><svg class="ico !h-4 !w-4 text-[#ff5a61]"><use href="#i-award"/></svg>GMP &amp; ISO certified</span><span class="text-brand" aria-hidden="true">✦</span>
       <span>Dispatch within 48 hours</span><span class="text-brand" aria-hidden="true">✦</span>
       <span aria-hidden="true" class="flex items-center gap-2"><svg class="ico !h-4 !w-4 text-[#ff5a61]"><use href="#i-truck"/></svg>Free shipping across India</span><span class="text-brand" aria-hidden="true">✦</span>
-      <span aria-hidden="true">Launch offer — save ₹500</span><span class="text-brand" aria-hidden="true">✦</span>
+      <span aria-hidden="true" data-offer-ticker>Launch offer — save ₹500</span><span class="text-brand" aria-hidden="true">✦</span>
       <span aria-hidden="true" class="flex items-center gap-2"><svg class="ico !h-4 !w-4 text-[#ff5a61]"><use href="#i-shield"/></svg>FSSAI-registered facility</span><span class="text-brand" aria-hidden="true">✦</span>
       <span aria-hidden="true">No proprietary blends</span><span class="text-brand" aria-hidden="true">✦</span>
       <span aria-hidden="true" class="flex items-center gap-2"><svg class="ico !h-4 !w-4 text-[#ff5a61]"><use href="#i-award"/></svg>GMP &amp; ISO certified</span><span class="text-brand" aria-hidden="true">✦</span>
@@ -125,12 +125,22 @@
         <a class="border-b border-line py-3.5 font-medium text-fg" href="#why">Why Supreme</a>
         <a class="border-b border-line py-3.5 font-medium text-fg" href="#transparency">Transparency</a>
         <a class="border-b border-line py-3.5 font-medium text-fg" href="#faq">FAQ</a>
-        <a class="btn btn-primary mt-4" href="#order" data-buy>Buy Now — ₹3,500</a>
+        <a class="btn btn-primary mt-4" href="#order" data-buy data-menu-price>Buy Now — ₹3,500</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
+    <!-- Shown only while the New Year offer in config.js is active. -->
+    <aside class="ny-banner" data-ny-banner hidden>
+      <div class="wrap ny-banner-row">
+        <p class="ny-banner-kicker" data-ny-label>New Year Special Offer</p>
+        <p class="ny-banner-price" data-ny-banner-price></p>
+        <p class="ny-banner-until" data-ny-until></p>
+        <a class="btn btn-primary btn-sm" href="#order" data-ny-get>Get the offer</a>
+      </div>
+    </aside>
+
     <!-- ============================ HERO (semi-light + charcoal stage) ============================ -->
     <section class="hero hero-bg hero-grid grain relative overflow-hidden" aria-labelledby="hero-title" data-parallax>
       <span class="slash bottom-[10%] left-[-6%] h-2.5 w-[20%]" style="transition-delay:.2s" aria-hidden="true"></span>
@@ -149,9 +159,9 @@
           <p class="fade-up mt-5 max-w-md text-base leading-relaxed text-fg2 sm:text-lg" style="--d:500ms">4 products. 30 days. Every ingredient printed on the pack.</p>
 
           <div class="fade-up mt-8 flex flex-wrap items-center gap-x-5 gap-y-3" style="--d:650ms">
-            <p class="display text-5xl text-fg sm:text-6xl" aria-label="Price 3,500 rupees">₹3,500</p>
-            <p class="text-xl text-fg2 line-through" aria-label="MRP 4,000 rupees">₹4,000</p>
-            <span class="save-tag bg-brand px-3 py-1 text-sm font-extrabold uppercase tracking-wider text-white"><span>Save ₹500</span></span>
+            <p class="display text-5xl text-fg sm:text-6xl" aria-label="Price 3,500 rupees" data-hero-price>₹3,500</p>
+            <p class="text-xl text-fg2 line-through" aria-label="MRP 4,000 rupees" data-hero-mrp>₹4,000</p>
+            <span class="save-tag bg-brand px-3 py-1 text-sm font-extrabold uppercase tracking-wider text-white"><span data-hero-save>Save ₹500</span></span>
           </div>
           <p class="fade-up mt-2 text-[0.8rem] text-fg2" style="--d:700ms">Free shipping across India · Inclusive of all taxes</p>
 
@@ -441,11 +451,11 @@
           </ul>
 
           <div class="mt-9 flex flex-wrap items-end gap-x-5 gap-y-2 border-t border-white/10 pt-7">
-            <p class="display text-5xl text-white">₹3,500</p>
-            <p class="pb-1 text-lg text-mute line-through">₹4,000</p>
-            <span class="mb-1.5 rounded-md bg-brand/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#ff6b72]">Save ₹500</span>
+            <p class="display text-5xl text-white" data-shop-price>₹3,500</p>
+            <p class="pb-1 text-lg text-mute line-through" data-shop-mrp>₹4,000</p>
+            <span class="mb-1.5 rounded-md bg-brand/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#ff6b72]" data-shop-save>Save ₹500</span>
           </div>
-          <p class="mt-1 text-sm text-mute">Launch offer · inclusive of all taxes · free shipping</p>
+          <p class="mt-1 text-sm text-mute" data-shop-offer>Launch offer · inclusive of all taxes · free shipping</p>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
             <a href="#order" class="btn btn-primary sm:min-w-[12rem]" data-buy data-magnet>Buy Now <svg class="ico arr !h-4 !w-4"><use href="#i-arrow"/></svg></a>
             <button type="button" class="btn btn-outline" data-wa><svg class="ico !h-5 !w-5 text-[#25D366]"><use href="#i-wa"/></svg>Order on WhatsApp</button>
@@ -740,9 +750,12 @@
       <div class="wrap">
         <div class="reveal max-w-2xl">
           <p class="eyebrow">Prices</p>
-          <h2 id="offers-title" class="display h2">Singles, combo,<br><span class="text-brand">or the kit.</span></h2>
+          <h2 id="offers-title" class="display h2" data-offers-title>Singles, combo,<br><span class="text-brand">or the kit.</span></h2>
           <p class="lead">Pick a pack. Checkout uses that price, and the same choice goes out on WhatsApp.</p>
         </div>
+        <figure class="ny-poster" data-ny-poster hidden>
+          <img src="assets/img/new-year-offer.jpg" width="1024" height="1024" alt="New Year Special Offer poster: Fat Loss Kit ₹2,999, CutCore ₹1,300, Appetite Control ₹1,149, L-Carnitine 3000 ₹1,050" loading="lazy" decoding="async">
+        </figure>
         <div class="reveal mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-offer-grid></div>
       </div>
     </section>
@@ -812,7 +825,7 @@
               <button type="button" class="btn btn-outline flex-1" data-wa><svg class="ico !h-5 !w-5 text-[#1faa53]"><use href="#i-wa"/></svg>Order on WhatsApp</button>
             </div>
             <div id="checkout-status" class="mt-5 hidden rounded-2xl border p-4 text-sm leading-relaxed" role="status" aria-live="polite" tabindex="-1"></div>
-            <p class="mt-4 text-xs leading-relaxed text-smoke" data-static-only>Buy Now opens Razorpay. You enter your name, phone and delivery address there, then pay.</p>
+            <p class="mt-4 text-xs leading-relaxed text-smoke" data-static-only data-pay-help>Buy Now opens Razorpay. You enter your name, phone and delivery address there, then pay.</p>
             <p class="mt-5 text-xs leading-relaxed text-smoke" data-api-only>Payments are processed by Razorpay and confirmed on our server. Your order is marked paid only after the payment signature is verified. If you have already paid, please don’t place a second order on WhatsApp.</p>
           </form>
 
@@ -1031,8 +1044,8 @@
     </form>
   </dialog>
 
-  <script src="assets/js/config.js?v=17"></script>
+  <script src="assets/js/config.js?v=19"></script>
   <script src="assets/js/buy.js?v=1" defer></script>
-  <script src="assets/js/main.js?v=17" defer></script>
+  <script src="assets/js/main.js?v=19" defer></script>
 </body>
 </html>

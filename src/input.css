@@ -166,6 +166,17 @@
 /* Header + announcement                                                */
 /* ================================================================== */
 .ticker { animation: marquee 34s linear infinite; width: max-content; }
+.ny-banner { background: #16171a; color: #fff; border-bottom: 1px solid rgba(242, 13, 24, 0.45); }
+.ny-banner-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+.ny-banner-kicker { color: #ff5a61; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.ny-banner-price { font-size: 0.95rem; font-weight: 700; }
+.ny-banner-until { color: #c8c9ce; font-size: 0.82rem; }
+.ny-banner .btn { margin-left: auto; }
+@media (max-width: 420px) {
+  .ny-banner .btn { margin-left: 0; width: 100%; }
+}
+.ny-poster { margin: 2rem auto 0; max-width: 34rem; }
+.ny-poster img { display: block; width: 100%; height: auto; border-radius: 1.25rem; background: #111; }
 .topbar:hover .ticker { animation-play-state: paused; }
 .site-header { transition: background-color 0.35s ease, box-shadow 0.35s ease; }
 .site-header.is-scrolled { background: rgba(255, 255, 255, 0.94); box-shadow: 0 14px 40px -26px rgba(22, 23, 26, 0.45); }
